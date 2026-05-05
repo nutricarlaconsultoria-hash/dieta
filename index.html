@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriDiet - Sistema de Montagem de Dietas</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo-container">
+                    <img src="logo.png" alt="Nutri Carla" class="logo-image">
+                    <div class="logo-text">
+                        <h1 class="logo-title">Nutri Carla</h1>
+                        <p class="logo-subtitle">Consultoria e Dietas</p>
+                    </div>
+                </div>
+                <p class="tagline">Sistema Profissional de Montagem de Dietas</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Sidebar Navigation -->
+            <nav class="sidebar">
+                <div class="nav-section">
+                    <h3>Menu Principal</h3>
+                    <ul class="nav-menu">
+                        <li><a href="#" class="nav-link active" data-section="patients">👤 Pacientes</a></li>
+                        <li><a href="#" class="nav-link" data-section="diet">🍽️ Montar Dieta</a></li>
+                        <li><a href="#" class="nav-link" data-section="foods">🥕 Alimentos</a></li>
+                        <li><a href="#" class="nav-link" data-section="nutrition">📊 Cálculo Nutricional</a></li>
+                    </ul>
+                </div>
+                <div class="nav-section">
+                    <h3>Dados</h3>
+                    <ul class="nav-menu">
+                        <li><a href="#" class="nav-link" data-section="backup">💾 Backup de Dados</a></li>
+                    </ul>
+                </div>
+            </nav>
+
+            <!-- Content Area -->
+            <div class="content">
+                <!-- Patients Section -->
+                <section id="patients" class="section active">
+                    <div class="section-header">
+                        <h2>Gerenciamento de Pacientes</h2>
+                        <button class="btn btn-primary" id="newPatientBtn">+ Novo Paciente</button>
+                    </div>
+
+                    <div class="patients-container">
+                        <div class="patients-list" id="patientsList"></div>
+                        <div class="patient-form" id="patientForm" style="display: none;">
+                            <h3>Cadastro de Paciente</h3>
+                            <form id="formPatient">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="patientName">Nome *</label>
+                                        <input type="text" id="patientName" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="patientAge">Idade *</label>
+                                        <input type="number" id="patientAge" min="1" max="120" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="patientPhone">Telefone *</label>
+                                        <input type="tel" id="patientPhone" placeholder="(XX) XXXXX-XXXX" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="patientGender">Sexo *</label>
+                                        <select id="patientGender" required>
+                                            <option value="">Selecionar...</option>
+                                            <option value="masculino">Masculino</option>
+                                            <option value="feminino">Feminino</option>
+                                            <option value="outro">Outro</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="patientWeight">Peso (kg) *</label>
+                                        <input type="number" id="patientWeight" step="0.1" min="1" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="patientHeight">Altura (cm) *</label>
+                                        <input type="number" id="patientHeight" min="50" max="250" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="patientObjective">Objetivo *</label>
+                                        <select id="patientObjective" required>
+                                            <option value="">Selecionar...</option>
+                                            <option value="emagrecimento">Emagrecimento</option>
+                                            <option value="ganho_massa">Ganho de Massa</option>
+                                            <option value="manutencao">Manutenção</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="patientColor">Cor de Identificação *</label>
+                                        <input type="color" id="patientColor" value="#3498db" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="patientNotes">Observações Gerais</label>
+                                    <textarea id="patientNotes" rows="3" placeholder="Alergia, intolerâncias, preferências..."></textarea>
+                                </div>
+
+                                <div class="form-actions">
+                                    <button type="submit" class="btn btn-primary">Salvar Paciente</button>
+                                    <button type="button" class="btn btn-secondary" id="cancelPatientBtn">Cancelar</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Diet Section -->
+                <section id="diet" class="section">
+                    <div class="section-header">
+                        <h2>Montar Dieta</h2>
+                    </div>
+
+                    <div class="diet-container">
+                        <!-- Patient Info -->
+                        <div class="patient-info-box" id="patientInfoBox" style="display: none;">
+                            <h3>Paciente Selecionado</h3>
+                            <div id="patientInfoContent"></div>
+                        </div>
+
+                        <div class="patient-selector">
+                            <label for="selectPatient">Selecione um paciente:</label>
+                            <select id="selectPatient">
+                                <option value="">-- Nenhum paciente selecionado --</option>
+                            </select>
+                        </div>
+
+                        <!-- Food Categories -->
+                        <div class="categories-section">
+                            <h3>Selecione uma Categoria de Alimentos</h3>
+                            <div class="categories-grid" id="categoriesGrid"></div>
+                        </div>
+
+                        <!-- Food Gallery -->
+                        <div class="food-gallery-section" id="foodGallerySection" style="display: none;">
+                            <div class="gallery-header">
+                                <h3 id="categoryTitle"></h3>
+                                <input type="text" id="foodSearch" placeholder="Buscar alimento..." class="search-input">
+                            </div>
+                            <div class="food-gallery" id="foodGallery"></div>
+                        </div>
+
+                        <!-- Meals Section -->
+                        <div class="meals-section">
+                            <h3>Refeições da Dieta</h3>
+                            <div class="meals-container" id="mealsContainer"></div>
+                            <button class="btn btn-secondary" id="addMealBtn">+ Adicionar Refeição</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Foods Section -->
+                <section id="foods" class="section">
+                    <div class="section-header">
+                        <h2>Gerenciamento de Alimentos</h2>
+                        <button class="btn btn-primary" id="newFoodBtn">+ Novo Alimento</button>
+                    </div>
+
+                    <div class="foods-container">
+                        <div class="foods-list" id="foodsList"></div>
+                        <div class="food-form" id="foodForm" style="display: none;">
+                            <h3>Cadastro de Alimento</h3>
+                            <form id="formFood">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="foodName">Nome do Alimento *</label>
+                                        <input type="text" id="foodName" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="foodImage">URL da Imagem</label>
+                                        <input type="url" id="foodImage" placeholder="https://...">
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="foodCalories">Calorias (kcal) *</label>
+                                        <input type="number" id="foodCalories" step="0.1" min="0" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="foodQuantity">Quantidade Base (g/ml) *</label>
+                                        <input type="number" id="foodQuantity" step="0.1" min="1" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="foodProtein">Proteínas (g) *</label>
+                                        <input type="number" id="foodProtein" step="0.1" min="0" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="foodCarbs">Carboidratos (g) *</label>
+                                        <input type="number" id="foodCarbs" step="0.1" min="0" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="foodFat">Gorduras (g) *</label>
+                                        <input type="number" id="foodFat" step="0.1" min="0" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="foodCategories">Categorias *</label>
+                                        <div class="categories-checkboxes" id="foodCategoriesCheckboxes"></div>
+                                    </div>
+                                </div>
+
+                                <div class="form-actions">
+                                    <button type="submit" class="btn btn-primary">Salvar Alimento</button>
+                                    <button type="button" class="btn btn-secondary" id="cancelFoodBtn">Cancelar</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Nutrition Section -->
+                <section id="nutrition" class="section">
+                    <div class="section-header">
+                        <h2>Cálculo Nutricional</h2>
+                        <button class="btn btn-primary" id="printDietBtn">🖨️ Imprimir Dieta (PDF)</button>
+                    </div>
+
+                    <div class="nutrition-container">
+                        <div class="nutrition-summary" id="nutritionSummary"></div>
+                        <div class="nutrition-details" id="nutritionDetails"></div>
+                    </div>
+                </section>
+
+                <!-- Backup Section -->
+                <section id="backup" class="section">
+                    <div class="section-header">
+                        <h2>Backup e Exportação de Dados</h2>
+                    </div>
+
+                    <div class="backup-container">
+                        <div class="backup-section-box">
+                            <h3>📤 Exportar Dados</h3>
+                            <p>Exporte todos os seus dados em diferentes formatos:</p>
+                            <div class="backup-buttons">
+                                <button class="btn btn-primary" id="exportJsonBtn">Exportar JSON</button>
+                                <button class="btn btn-primary" id="exportCsvBtn">Exportar CSV</button>
+                                <button class="btn btn-primary" id="exportExcelBtn">Exportar Excel</button>
+                            </div>
+                        </div>
+
+                        <div class="backup-section-box">
+                            <h3>📥 Importar Dados</h3>
+                            <p>Importe dados de um arquivo anterior:</p>
+                            <div class="import-area" id="importArea">
+                                <input type="file" id="importFile" accept=".json,.csv,.xlsx" style="display: none;">
+                                <button class="btn btn-secondary" id="importBtn">Selecionar Arquivo</button>
+                                <p id="importFileName" style="margin-top: 0.5rem; font-size: 0.9rem; color: var(--gray-color);"></p>
+                            </div>
+                        </div>
+
+                        <div class="backup-section-box">
+                            <h3>⚠️ Gerenciamento de Dados</h3>
+                            <p>Cuidado ao usar estas opções:</p>
+                            <div class="backup-buttons">
+                                <button class="btn btn-warning" id="clearAllBtn">Limpar Todos os Dados</button>
+                                <button class="btn btn-secondary" id="loadDefaultBtn">Carregar Dados Padrão</button>
+                            </div>
+                        </div>
+
+                        <div class="backup-info">
+                            <h4>ℹ️ Informações de Armazenamento</h4>
+                            <div id="storageInfo"></div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Food Selection -->
+    <div class="modal" id="foodModal" style="display: none;">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h3>Adicionar Alimento à Refeição</h3>
+            <form id="formAddFood">
+                <div class="form-group">
+                    <label for="mealSelect">Refeição *</label>
+                    <select id="mealSelect" required></select>
+                </div>
+                <div class="form-group">
+                    <label for="foodQuantityInput">Quantidade (g/ml) *</label>
+                    <input type="number" id="foodQuantityInput" step="0.1" min="0.1" required>
+                </div>
+                <div class="form-group">
+                    <label for="portionSize">Porção Padrão (opcional)</label>
+                    <select id="portionSize">
+                        <option value="">Sem porção padrão</option>
+                        <option value="pequena">Pequena</option>
+                        <option value="media">Média</option>
+                        <option value="grande">Grande</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Adicionar</button>
+                    <button type="button" class="btn btn-secondary close-modal">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal for Substitutions -->
+    <div class="modal" id="substitutionModal" style="display: none;">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h3>Sugestões de Substituição</h3>
+            <div id="substitutionList"></div>
+            <div class="form-actions">
+                <button type="button" class="btn btn-secondary close-modal">Fechar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Print Options -->
+    <div class="modal" id="printModal" style="display: none;">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h3>Opções de Impressão</h3>
+            <form id="formPrintOptions">
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="printPatientInfo" checked> Dados do Paciente
+                    </label>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="printMeals" checked> Refeições e Alimentos
+                    </label>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="printNutrition" checked> Informações Nutricionais
+                    </label>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="printNotes"> Espaço para Anotações
+                    </label>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-primary" id="confirmPrintBtn">Gerar PDF</button>
+                    <button type="button" class="btn btn-secondary close-modal">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Hidden div for PDF generation -->
+    <div id="printContent" style="display: none;"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
